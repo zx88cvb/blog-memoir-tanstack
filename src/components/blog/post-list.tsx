@@ -51,8 +51,8 @@ export function PostList({ data }: { data: PostListData }) {
 						ref={searchInput}
 						type="search"
 						name="q"
-						aria-label="Search posts"
-						placeholder="Search..."
+						aria-label={m["blog.list.search_label"]()}
+						placeholder={m["blog.list.search_placeholder"]()}
 						defaultValue={search.q}
 						className="soft-surface h-11 w-64 rounded-full pl-9 pr-4 text-sm outline-offset-4"
 					/>
@@ -60,6 +60,7 @@ export function PostList({ data }: { data: PostListData }) {
 			</div>
 			<div className="mb-6 flex items-center justify-between gap-4">
 				<div>
+					{/* 保持设计风格一致：眉标与主标题在所有语言下均保留英文原样 */}
 					<p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
 						Latest posts
 					</p>
@@ -68,12 +69,12 @@ export function PostList({ data }: { data: PostListData }) {
 					</h2>
 				</div>
 				<span className="whitespace-nowrap text-sm text-muted-foreground">
-					{totalPosts} published
+					{m["blog.list.published_count"]({ count: totalPosts })}
 				</span>
 			</div>
 			<div className="mb-8 flex gap-3 overflow-x-auto pb-4">
 				<CategoryPill
-					label="All"
+					label={m["blog.list.all_categories"]()}
 					search={{ q: search.q }}
 					active={!search.category}
 				/>

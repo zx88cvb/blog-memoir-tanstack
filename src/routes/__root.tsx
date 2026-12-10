@@ -11,7 +11,9 @@ import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { BlogLayout } from "@/components/layout/blog-layout";
 import { themeInitScript } from "@/components/theme-toggle";
 import { envConfigs } from "@/config";
+import { localeConfig } from "@/config/locale";
 import { m } from "@/paraglide/messages.js";
+import { getLocale } from "@/paraglide/runtime.js";
 import appCss from "../styles.css?url";
 
 // Expose only public settings through the root loader.
@@ -59,8 +61,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 );
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	// 根据当前 Paraglide 语言环境动态输出标准 BCP 47 语言标签（zh-CN / en / ja）
+	const htmlLang = localeConfig[getLocale()].hreflang;
 	return (
-		<html lang="zh-CN" suppressHydrationWarning>
+		<html lang={htmlLang} suppressHydrationWarning>
 			<head>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: Static theme bootstrap is generated from validated configuration. */}
 				<script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

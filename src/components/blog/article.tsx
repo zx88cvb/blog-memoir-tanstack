@@ -32,10 +32,10 @@ function TableOfContents({ toc }: { toc: TocItem[] }) {
 	}, [toc]);
 	return (
 		<nav
-			aria-label="Table of contents"
+			aria-label={m["blog.article.toc_title"]()}
 			className="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto text-sm"
 		>
-			<h2 className="mb-4 font-semibold">On this page</h2>
+			<h2 className="mb-4 font-semibold">{m["blog.article.toc_title"]()}</h2>
 			<ul className="space-y-2">
 				{toc.map((item) => (
 					<li
@@ -112,28 +112,32 @@ export function Article({ post }: { post: PostDetail }) {
 		if (!root || !post.html) return;
 		const buttons: HTMLButtonElement[] = [];
 		const timers = new Map<HTMLButtonElement, ReturnType<typeof setTimeout>>();
+		// 统一从 Paraglide 读取代码块复制按钮的多语言文案
+		const copyLabel = m["blog.article.copy_code"]();
+		const copiedLabel = m["blog.article.copied_code"]();
+		const copyFailedLabel = m["blog.article.copy_failed"]();
 		for (const pre of root.querySelectorAll("pre")) {
 			const button = document.createElement("button");
 			button.type = "button";
 			button.className = "code-copy";
-			button.textContent = "Copy";
-			button.setAttribute("aria-label", "Copy code");
+			button.textContent = copyLabel;
+			button.setAttribute("aria-label", copyLabel);
 			button.onclick = async () => {
 				clearTimeout(timers.get(button));
 				try {
 					await navigator.clipboard.writeText(
 						pre.querySelector("code")?.textContent ?? "",
 					);
-					button.textContent = "Copied";
-					button.setAttribute("aria-label", "Copied code");
+					button.textContent = copiedLabel;
+					button.setAttribute("aria-label", copiedLabel);
 				} catch {
-					button.textContent = "复制失败";
+					button.textContent = copyFailedLabel;
 				}
 				timers.set(
 					button,
 					setTimeout(() => {
-						button.textContent = "Copy";
-						button.setAttribute("aria-label", "Copy code");
+						button.textContent = copyLabel;
+						button.setAttribute("aria-label", copyLabel);
 					}, 2000),
 				);
 			};
@@ -158,7 +162,7 @@ export function Article({ post }: { post: PostDetail }) {
 							className="inline-flex items-center gap-2 text-sm text-muted-foreground"
 						>
 							<ArrowLeft className="size-4" />
-							Back
+							{m["blog.article.back"]()}
 						</Link>
 						{/* 文章元信息分行排版：第一行为日期与作者，第二行为字数与预计阅读时间，若有更新日期则置于第三行 */}
 						<div className="space-y-1 text-right text-xs text-muted-foreground">
@@ -223,7 +227,9 @@ export function Article({ post }: { post: PostDetail }) {
 				</div>
 				{post.toc.length > 0 && (
 					<details className="mb-8 rounded-xl border border-border p-4 lg:hidden">
-						<summary className="cursor-pointer text-sm">On this page</summary>
+						<summary className="cursor-pointer text-sm">
+							{m["blog.article.toc_title"]()}
+						</summary>
 						<ul className="mt-4 space-y-2 text-sm">
 							{post.toc.map((item) => (
 								<li key={item.url}>

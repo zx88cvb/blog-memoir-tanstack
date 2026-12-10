@@ -15,7 +15,8 @@ export const Route = createFileRoute("/(marketing)/blog/")({
 			title: m["seo.home.title"](),
 			description: m["seo.home.description"](),
 			image: shareImage(),
-			keywords: ["blog", "Next.js", "tech notes", "indie dev"],
+			// 更新为当前实际使用的 TanStack Start / React 技术栈关键词
+			keywords: ["blog", "TanStack Start", "React", "tech notes", "indie dev"],
 			jsonLd: {
 				"@type": "WebSite",
 				name: m["seo.home.title"](),

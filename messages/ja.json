@@ -94,5 +94,14 @@
   "blog.article.related_posts": "関連記事",
   "blog.article.filter_by_tag": "{tag} の記事を見る",
   "blog.article.close_lightbox": "画像プレビューを閉じる",
-  "blog.article.zoom_image": "クリックして画像を拡大"
+  "blog.article.zoom_image": "クリックして画像を拡大",
+  "blog.list.search_placeholder": "記事を検索...",
+  "blog.list.search_label": "記事を検索",
+  "blog.list.all_categories": "すべて",
+  "blog.list.published_count": "{count} 件の記事",
+  "blog.article.back": "戻る",
+  "blog.article.toc_title": "目次",
+  "blog.article.copy_code": "コピー",
+  "blog.article.copied_code": "コピー完了",
+  "blog.article.copy_failed": "コピー失敗"
 }

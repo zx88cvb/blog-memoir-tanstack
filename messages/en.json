@@ -94,5 +94,14 @@
   "blog.article.related_posts": "Related posts",
   "blog.article.filter_by_tag": "View posts tagged {tag}",
   "blog.article.close_lightbox": "Close image preview",
-  "blog.article.zoom_image": "Click to zoom image"
+  "blog.article.zoom_image": "Click to zoom image",
+  "blog.list.search_placeholder": "Search...",
+  "blog.list.search_label": "Search posts",
+  "blog.list.all_categories": "All",
+  "blog.list.published_count": "{count} published",
+  "blog.article.back": "Back",
+  "blog.article.toc_title": "On this page",
+  "blog.article.copy_code": "Copy",
+  "blog.article.copied_code": "Copied",
+  "blog.article.copy_failed": "Copy failed"
 }

@@ -45,3 +45,48 @@ test("中英文混排字数统计与预计阅读时间计算准确", async () =>
 	assert.ok(compiled.wordCount > 0);
 	assert.equal(compiled.readingTimeMinutes, 1);
 });
+
+test("GitHub 风格提示块与代码块语言标识渲染正确", async () => {
+	const result = await compileMarkdown(
+		[
+			"> [!TIP]",
+			"> 这是一条实用提示，包含 **加粗**。",
+			"",
+			"> [!WARNING] 注意事项",
+			"",
+			"> 普通引用块保持原样",
+			"",
+			"```ts",
+			"const answer: number = 42;",
+			"```",
+			"",
+			"```",
+			"plain text",
+			"```",
+		].join("\n"),
+	);
+
+	// TIP 提示块应包含语义类名、data-callout 与标题
+	assert.ok(
+		result.html.includes('class="markdown-callout markdown-callout-tip"'),
+	);
+	assert.ok(result.html.includes('data-callout="tip"'));
+	assert.ok(result.html.includes('<p class="markdown-callout-title">Tip</p>'));
+	assert.ok(result.html.includes("<strong>加粗</strong>"));
+
+	// WARNING 同行正文应保留并剥离 [!WARNING] 标记
+	assert.ok(result.html.includes('data-callout="warning"'));
+	assert.ok(result.html.includes("注意事项"));
+	assert.ok(!result.html.includes("[!WARNING]"));
+
+	// 普通引用块不应被误转换为提示块
+	assert.ok(
+		result.html.includes(
+			"<blockquote>\n<p>普通引用块保持原样</p>\n</blockquote>",
+		),
+	);
+
+	// 有语言标识的代码块应注入 data-language="ts"，无语言代码块不注入 data-language
+	assert.ok(result.html.includes('data-language="ts"'));
+	assert.equal((result.html.match(/data-language="/g) ?? []).length, 1);
+});

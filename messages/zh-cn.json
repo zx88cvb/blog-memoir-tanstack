@@ -94,5 +94,14 @@
   "blog.article.related_posts": "相关推荐",
   "blog.article.filter_by_tag": "查看 {tag} 相关文章",
   "blog.article.close_lightbox": "关闭图片预览",
-  "blog.article.zoom_image": "点击放大查看图片"
+  "blog.article.zoom_image": "点击放大查看图片",
+  "blog.list.search_placeholder": "搜索文章...",
+  "blog.list.search_label": "搜索文章",
+  "blog.list.all_categories": "全部",
+  "blog.list.published_count": "共 {count} 篇",
+  "blog.article.back": "返回",
+  "blog.article.toc_title": "目录",
+  "blog.article.copy_code": "复制",
+  "blog.article.copied_code": "已复制",
+  "blog.article.copy_failed": "复制失败"
 }

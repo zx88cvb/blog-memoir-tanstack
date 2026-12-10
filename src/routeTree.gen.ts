@@ -17,6 +17,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as marketingAboutIndexRouteImport } from './routes/(marketing)/about/index'
+import { Route as marketingArchivesIndexRouteImport } from './routes/(marketing)/archives/index'
 import { Route as marketingBlogIndexRouteImport } from './routes/(marketing)/blog/index'
 import { Route as marketingFriendsIndexRouteImport } from './routes/(marketing)/friends/index'
 import { Route as marketingProductIndexRouteImport } from './routes/(marketing)/product/index'
@@ -62,6 +63,11 @@ const marketingAboutIndexRoute = marketingAboutIndexRouteImport.update({
   path: '/about/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const marketingArchivesIndexRoute = marketingArchivesIndexRouteImport.update({
+  id: '/(marketing)/archives/',
+  path: '/archives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const marketingBlogIndexRoute = marketingBlogIndexRouteImport.update({
   id: '/(marketing)/blog/',
   path: '/blog/',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/search': typeof ApiSearchRoute
   '/about/': typeof marketingAboutIndexRoute
+  '/archives/': typeof marketingArchivesIndexRoute
   '/blog/': typeof marketingBlogIndexRoute
   '/friends/': typeof marketingFriendsIndexRoute
   '/product/': typeof marketingProductIndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/search': typeof ApiSearchRoute
   '/about': typeof marketingAboutIndexRoute
+  '/archives': typeof marketingArchivesIndexRoute
   '/blog': typeof marketingBlogIndexRoute
   '/friends': typeof marketingFriendsIndexRoute
   '/product': typeof marketingProductIndexRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/search': typeof ApiSearchRoute
   '/(marketing)/about/': typeof marketingAboutIndexRoute
+  '/(marketing)/archives/': typeof marketingArchivesIndexRoute
   '/(marketing)/blog/': typeof marketingBlogIndexRoute
   '/(marketing)/friends/': typeof marketingFriendsIndexRoute
   '/(marketing)/product/': typeof marketingProductIndexRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/search'
     | '/about/'
+    | '/archives/'
     | '/blog/'
     | '/friends/'
     | '/product/'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/search'
     | '/about'
+    | '/archives'
     | '/blog'
     | '/friends'
     | '/product'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/search'
     | '/(marketing)/about/'
+    | '/(marketing)/archives/'
     | '/(marketing)/blog/'
     | '/(marketing)/friends/'
     | '/(marketing)/product/'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiSearchRoute: typeof ApiSearchRoute
   marketingAboutIndexRoute: typeof marketingAboutIndexRoute
+  marketingArchivesIndexRoute: typeof marketingArchivesIndexRoute
   marketingBlogIndexRoute: typeof marketingBlogIndexRoute
   marketingFriendsIndexRoute: typeof marketingFriendsIndexRoute
   marketingProductIndexRoute: typeof marketingProductIndexRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof marketingAboutIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(marketing)/archives/': {
+      id: '/(marketing)/archives/'
+      path: '/archives'
+      fullPath: '/archives/'
+      preLoaderRoute: typeof marketingArchivesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(marketing)/blog/': {
       id: '/(marketing)/blog/'
       path: '/blog'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiSearchRoute: ApiSearchRoute,
   marketingAboutIndexRoute: marketingAboutIndexRoute,
+  marketingArchivesIndexRoute: marketingArchivesIndexRoute,
   marketingBlogIndexRoute: marketingBlogIndexRoute,
   marketingFriendsIndexRoute: marketingFriendsIndexRoute,
   marketingProductIndexRoute: marketingProductIndexRoute,

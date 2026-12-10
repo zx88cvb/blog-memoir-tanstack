@@ -2,6 +2,8 @@ import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
 import { allCategories, allPosts } from "content-collections";
 import { z } from "zod";
 import {
+	type ArchiveData,
+	type ArchiveYearGroup,
 	type BlogSearch,
 	type PostDetail,
 	type PostListData,
@@ -168,6 +170,38 @@ export function getPostList(search: BlogSearch): PostListData {
 	};
 }
 
+/**
+ * 将已按发布日期倒序排列的文章列表按年份分组，供归档时间轴页面使用。
+ * 返回的年份数组与每个年份内的文章均保持时间倒序。
+ */
+export function groupPostsByYear<T extends PostSummary>(
+	sortedPosts: readonly T[],
+): ArchiveYearGroup[] {
+	const buckets = new Map<string, PostSummary[]>();
+	for (const post of sortedPosts) {
+		// 日期格式由 schema 保证为 YYYY-MM-DD，前 4 位即为年份
+		const year = post.date.slice(0, 4);
+		const list = buckets.get(year);
+		if (list) {
+			list.push(summarize(post));
+		} else {
+			buckets.set(year, [summarize(post)]);
+		}
+	}
+	return Array.from(buckets.entries())
+		.sort(([yearA], [yearB]) => yearB.localeCompare(yearA))
+		.map(([year, posts]) => ({ year, posts }));
+}
+
+/** 获取归档页面所需的全部已发布文章分组数据 */
+export function getArchiveData(): ArchiveData {
+	const posts = getAllPosts();
+	return {
+		groups: groupPostsByYear(posts),
+		totalPosts: posts.length,
+	};
+}
+
 export const loadPostList = createServerFn({ method: "GET" })
 	.validator((input: Record<string, unknown>) => parseBlogSearch(input))
 	.handler(({ data }) => getPostList(data));
@@ -175,3 +209,8 @@ export const loadPostList = createServerFn({ method: "GET" })
 export const loadPost = createServerFn({ method: "GET" })
 	.validator(z.string())
 	.handler(({ data }) => getPostBySlug(data));
+
+/** 归档页服务端数据加载器 */
+export const loadArchives = createServerFn({ method: "GET" }).handler(() =>
+	getArchiveData(),
+);

@@ -103,5 +103,15 @@
   "blog.article.toc_title": "目次",
   "blog.article.copy_code": "コピー",
   "blog.article.copied_code": "コピー完了",
-  "blog.article.copy_failed": "コピー失敗"
+  "blog.article.copy_failed": "コピー失敗",
+  "seo.archives.title": "アーカイブ | Hayden Bi Blog",
+  "seo.archives.description": "公開済みのすべての記事・技術ノートを年別のタイムラインで一覧できます。",
+  "llms.archives.name": "アーカイブ",
+  "llms.archives.description": "公開済み記事を年別にまとめたタイムライン一覧。",
+  "blog.archives.title": "アーカイブ",
+  "blog.archives.subtitle": "公開済みの全 {count} 件の記事を年別のタイムラインで振り返ります。",
+  "blog.archives.all_years": "すべて",
+  "blog.archives.year_filter_label": "年別フィルター",
+  "blog.archives.year_count": "{count} 件",
+  "blog.archives.empty": "アーカイブされた記事はまだありません。"
 }

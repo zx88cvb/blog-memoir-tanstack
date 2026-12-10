@@ -1,5 +1,13 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Handshake, Home, Lightbulb, Mail, Rss, User } from "lucide-react";
+import {
+	Archive,
+	Handshake,
+	Home,
+	Lightbulb,
+	Mail,
+	Rss,
+	User,
+} from "lucide-react";
 import type { SVGProps } from "react";
 import { primaryNavigation, socialNavigation } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -17,6 +25,7 @@ function XBrandIcon(props: SVGProps<SVGSVGElement>) {
 
 const icons = {
 	home: Home,
+	archive: Archive,
 	user: User,
 	lightbulb: Lightbulb,
 	handshake: Handshake,
@@ -67,11 +76,12 @@ export function Navigation({
 
 export function SocialLinks({ collapsed = false }: { collapsed?: boolean }) {
 	return (
-		<div className="relative mt-8 space-y-1">
+		// 使用 nav 语义容器包裹社交链接分组，标签改用 p 而非 h3，避免侧边栏破坏全站 h1 -> h2 -> h3 文档大纲
+		<nav aria-label="Find Me" className="relative mt-8 space-y-1">
 			<div className="sidebar-heading mb-4" aria-hidden={collapsed}>
-				<h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+				<p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
 					Find Me
-				</h3>
+				</p>
 			</div>
 			{socialNavigation.map(({ label, href, icon }) => {
 				const Icon = icons[icon];
@@ -97,6 +107,6 @@ export function SocialLinks({ collapsed = false }: { collapsed?: boolean }) {
 					</a>
 				);
 			})}
-		</div>
+		</nav>
 	);
 }

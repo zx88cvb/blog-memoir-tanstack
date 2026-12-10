@@ -22,6 +22,11 @@ export const Route = createFileRoute("/llms.txt")({
 						"",
 						link(m["llms.home.name"](), "/", m["llms.home.description"]()),
 						link(
+							m["llms.archives.name"](),
+							"/archives",
+							m["llms.archives.description"](),
+						),
+						link(
 							m["llms.about.name"](),
 							"/about",
 							m["llms.about.description"](),

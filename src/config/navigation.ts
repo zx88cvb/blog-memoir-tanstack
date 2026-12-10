@@ -1,5 +1,6 @@
 export const primaryNavigation = [
 	{ name: "Home", to: "/", icon: "home", footer: true },
+	{ name: "Archives", to: "/archives", icon: "archive", footer: true },
 	{ name: "About", to: "/about", icon: "user", footer: true },
 	{ name: "Product", to: "/product", icon: "lightbulb", footer: false },
 	{ name: "Friendly Links", to: "/friends", icon: "handshake", footer: true },

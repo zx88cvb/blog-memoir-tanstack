@@ -7,7 +7,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 	server: {
 		handlers: {
 			GET: () => {
-				const pages = ["/", "/about", "/friends", "/product"].map(
+				const pages = ["/", "/archives", "/about", "/friends", "/product"].map(
 					(path) => `<url><loc>${escapeXml(absoluteSiteUrl(path))}</loc></url>`,
 				);
 				const posts = getAllPosts().map(

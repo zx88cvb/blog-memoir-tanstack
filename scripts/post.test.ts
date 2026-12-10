@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadPostService } from "./load-post-service.ts";
 
-const { filterPosts, getRelatedPosts } = await loadPostService();
+const { filterPosts, getRelatedPosts, groupPostsByYear } =
+	await loadPostService();
 
 import { postSchema } from "./post-schema.ts";
 
@@ -132,4 +133,53 @@ test("相关文章推荐按标签与分类权重排序并排除无关文章", ()
 	assert.equal(getRelatedPosts(timeline, "oldest-unrelated").length, 0);
 	// 不存在的 slug 返回空数组
 	assert.equal(getRelatedPosts(timeline, "non-existent").length, 0);
+});
+
+test("归档页面按年份倒序分组并保留组内时间顺序", () => {
+	const archiveSource = [
+		{
+			slug: "p-2026-03",
+			title: "2026 年 3 月文章",
+			date: "2026-03-10",
+			tags: ["Tech"],
+			categories: ["AI"],
+			author: "Hayden",
+			wordCount: 800,
+			readingTimeMinutes: 3,
+		},
+		{
+			slug: "p-2026-01",
+			title: "2026 年 1 月文章",
+			date: "2026-01-05",
+			tags: ["Tech"],
+			categories: ["AI"],
+			author: "Hayden",
+			wordCount: 600,
+			readingTimeMinutes: 2,
+		},
+		{
+			slug: "p-2025-12",
+			title: "2025 年终总结",
+			date: "2025-12-30",
+			tags: ["Summary"],
+			categories: ["Life"],
+			author: "Hayden",
+			wordCount: 1500,
+			readingTimeMinutes: 5,
+		},
+	];
+
+	const groups = groupPostsByYear(archiveSource);
+	assert.deepEqual(
+		groups.map((g) => g.year),
+		["2026", "2025"],
+	);
+	assert.deepEqual(
+		groups[0].posts.map((p) => p.slug),
+		["p-2026-03", "p-2026-01"],
+	);
+	assert.deepEqual(
+		groups[1].posts.map((p) => p.slug),
+		["p-2025-12"],
+	);
 });

@@ -103,5 +103,15 @@
   "blog.article.toc_title": "On this page",
   "blog.article.copy_code": "Copy",
   "blog.article.copied_code": "Copied",
-  "blog.article.copy_failed": "Copy failed"
+  "blog.article.copy_failed": "Copy failed",
+  "seo.archives.title": "Archives | Hayden Bi Blog",
+  "seo.archives.description": "Browse every published article, technical note, and essay grouped by year.",
+  "llms.archives.name": "Archives",
+  "llms.archives.description": "Chronological timeline index of all published articles grouped by year.",
+  "blog.archives.title": "Archives",
+  "blog.archives.subtitle": "A chronological index of all {count} published articles.",
+  "blog.archives.all_years": "All years",
+  "blog.archives.year_filter_label": "Filter archived posts by year",
+  "blog.archives.year_count": "{count} posts",
+  "blog.archives.empty": "No archived posts yet."
 }

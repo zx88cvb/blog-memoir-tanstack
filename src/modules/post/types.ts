@@ -63,3 +63,19 @@ export interface PostListData {
 	totalPages: number;
 	totalPosts: number;
 }
+
+/** 归档页面按年份分组的数据结构 */
+export interface ArchiveYearGroup {
+	/** 四位年份字符串，例如 "2026" */
+	year: string;
+	/** 该年份下按发布日期倒序排列的文章摘要列表 */
+	posts: PostSummary[];
+}
+
+/** 归档页面服务端加载返回的完整数据 */
+export interface ArchiveData {
+	/** 按年份倒序排列的文章分组列表 */
+	groups: ArchiveYearGroup[];
+	/** 全站已发布文章总数 */
+	totalPosts: number;
+}

@@ -36,6 +36,8 @@ export const Route = createFileRoute("/(marketing)/posts/$slug/")({
 				description: post.excerpt ?? post.description,
 				datePublished: post.date,
 				...(post.updated ? { dateModified: post.updated } : {}),
+				// 补充 Schema.org BlogPosting 标准的正文字数字段，丰富文章结构化数据
+				wordCount: post.wordCount,
 				image: absoluteSiteUrl(post.image ?? "/logo.png"),
 				url,
 				author: {

@@ -1,5 +1,13 @@
 import { envConfigs } from "@/config";
 import { m } from "@/paraglide/messages.js";
+import { getLocale } from "@/paraglide/runtime.js";
+
+// 将 Paraglide 语言标识映射为 Open Graph 标准的 og:locale 格式
+const OG_LOCALE_MAP = {
+	"zh-cn": "zh_CN",
+	en: "en_US",
+	ja: "ja_JP",
+} as const;
 
 export function siteOrigin() {
 	return envConfigs.app_url.replace(/\/$/, "");
@@ -53,7 +61,11 @@ export function pageHead({
 			{ property: "og:description", content: description },
 			{ property: "og:url", content: url },
 			{ property: "og:site_name", content: m["seo.home.title"]() },
-			{ property: "og:locale", content: "zh_CN" },
+			// 根据当前语言动态输出 og:locale，与 <html lang> 保持一致
+			{
+				property: "og:locale",
+				content: OG_LOCALE_MAP[getLocale()] ?? "zh_CN",
+			},
 			{ property: "og:image", content: imageUrl },
 			...(publishedTime
 				? [{ property: "article:published_time", content: publishedTime }]

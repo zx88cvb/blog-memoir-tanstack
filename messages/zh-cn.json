@@ -103,5 +103,15 @@
   "blog.article.toc_title": "目录",
   "blog.article.copy_code": "复制",
   "blog.article.copied_code": "已复制",
-  "blog.article.copy_failed": "复制失败"
+  "blog.article.copy_failed": "复制失败",
+  "seo.archives.title": "文章归档 | Hayden Bi Blog",
+  "seo.archives.description": "按年份与时间线浏览全部已发布文章、技术笔记与随笔。",
+  "llms.archives.name": "文章归档",
+  "llms.archives.description": "按年份分组的全站文章时间轴索引。",
+  "blog.archives.title": "文章归档",
+  "blog.archives.subtitle": "按年份与时间线回顾全部 {count} 篇已发布文章。",
+  "blog.archives.all_years": "全部年份",
+  "blog.archives.year_filter_label": "按年份筛选归档文章",
+  "blog.archives.year_count": "{count} 篇",
+  "blog.archives.empty": "暂时还没有可归档的文章。"
 }

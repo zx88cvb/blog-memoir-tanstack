@@ -424,6 +424,19 @@ body:has(.mobile-menu[open]) {
 		height: 1.25rem;
 	}
 }
+/* Markdown 正文内可点击放大的图片提示样式 */
+.prose img[data-lightbox="true"] {
+	cursor: zoom-in;
+	transition: opacity 150ms ease-out;
+}
+.prose img[data-lightbox="true"]:hover {
+	opacity: 0.92;
+}
+/* 图片灯箱模态层遮罩：半透明暗色背景 + 轻微高斯模糊 */
+.image-lightbox::backdrop {
+	background: rgb(0 0 0 / 0.78);
+	backdrop-filter: blur(4px);
+}
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

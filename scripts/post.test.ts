@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadPostService } from "./load-post-service.ts";
 
-const { filterPosts } = await loadPostService();
+const { filterPosts, getRelatedPosts } = await loadPostService();
 
 import { postSchema } from "./post-schema.ts";
 
@@ -36,6 +36,8 @@ const posts = Array.from({ length: 12 }, (_, index) => ({
 	tags: ["TagOnly"],
 	categories: ["Special Category"],
 	author: "Author",
+	wordCount: 500,
+	readingTimeMinutes: 2,
 	published: true,
 	plainText: "仅正文关键词 MiXeDCaSe",
 }));
@@ -72,4 +74,62 @@ test("published filtering, category normalization and chronological order are sh
 	assert.equal(filterPosts(source, { category: "tagonly" }).length, 12);
 	assert.equal(filterPosts(source, { category: "other" }).length, 0);
 	assert.equal(source[0].slug, "post-0", "source order must remain unchanged");
+});
+
+test("相关文章推荐按标签与分类权重排序并排除无关文章", () => {
+	// 按发布日期倒序排列（最新文章在前）
+	const timeline = [
+		{
+			slug: "newest",
+			title: "最新文章",
+			date: "2026-03-05",
+			tags: ["React", "TanStack"],
+			categories: ["Frontend"],
+			author: "Hayden",
+			wordCount: 900,
+			readingTimeMinutes: 3,
+		},
+		{
+			slug: "middle",
+			title: "中间文章",
+			date: "2026-03-04",
+			tags: ["React"],
+			categories: ["Frontend"],
+			author: "Hayden",
+			wordCount: 600,
+			readingTimeMinutes: 2,
+		},
+		{
+			slug: "older-same-cat",
+			title: "同分类旧文章",
+			date: "2026-03-03",
+			tags: ["CSS"],
+			categories: ["Frontend"],
+			author: "Hayden",
+			wordCount: 400,
+			readingTimeMinutes: 2,
+		},
+		{
+			slug: "oldest-unrelated",
+			title: "无关文章",
+			date: "2026-03-01",
+			tags: ["Travel"],
+			categories: ["Life"],
+			author: "Hayden",
+			wordCount: 300,
+			readingTimeMinutes: 1,
+		},
+	];
+
+	// 相关文章按权重排序：middle(tag+cat=3) > older-same-cat(cat=1)，排除自身与无关文章
+	const newestRelated = getRelatedPosts(timeline, "newest");
+	assert.deepEqual(
+		newestRelated.map((p) => p.slug),
+		["middle", "older-same-cat"],
+	);
+
+	// 无共同标签与分类时返回空数组
+	assert.equal(getRelatedPosts(timeline, "oldest-unrelated").length, 0);
+	// 不存在的 slug 返回空数组
+	assert.equal(getRelatedPosts(timeline, "non-existent").length, 0);
 });

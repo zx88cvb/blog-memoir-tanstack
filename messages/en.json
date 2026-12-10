@@ -87,5 +87,12 @@
   "blog.share.copied_link": "Copied link",
   "blog.empty.filtered": "No matching posts found. Try another keyword or category.",
   "blog.empty.none": "No posts yet. Check back soon for something new.",
-  "blog.empty.reset": "Reset search"
+  "blog.empty.reset": "Reset search",
+  "blog.article.word_count": "{count} words",
+  "blog.article.reading_time": "{minutes} min read",
+  "blog.article.reading_progress": "Reading progress",
+  "blog.article.related_posts": "Related posts",
+  "blog.article.filter_by_tag": "View posts tagged {tag}",
+  "blog.article.close_lightbox": "Close image preview",
+  "blog.article.zoom_image": "Click to zoom image"
 }

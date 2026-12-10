@@ -15,11 +15,17 @@ export interface PostSummary {
 	categories: string[];
 	author: string;
 	image?: string;
+	/** 文章正文字数（中文字数 + 英文词数） */
+	wordCount: number;
+	/** 预计阅读时间（单位：分钟，最少 1 分钟） */
+	readingTimeMinutes: number;
 }
 
 export interface PostDetail extends PostSummary {
 	html: string;
 	toc: TocItem[];
+	/** 基于共同标签与分类权重计算的相关文章推荐列表 */
+	relatedPosts: PostSummary[];
 }
 
 export interface BlogSearch {

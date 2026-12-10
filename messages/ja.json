@@ -87,5 +87,12 @@
   "blog.share.copied_link": "リンクをコピーしました",
   "blog.empty.filtered": "該当する記事が見つかりませんでした。別のキーワードやカテゴリーをお試しください。",
   "blog.empty.none": "記事はまだありません。またのぞいてみてください。",
-  "blog.empty.reset": "検索条件をリセット"
+  "blog.empty.reset": "検索条件をリセット",
+  "blog.article.word_count": "{count} 文字",
+  "blog.article.reading_time": "約 {minutes} 分で読めます",
+  "blog.article.reading_progress": "読了率",
+  "blog.article.related_posts": "関連記事",
+  "blog.article.filter_by_tag": "{tag} の記事を見る",
+  "blog.article.close_lightbox": "画像プレビューを閉じる",
+  "blog.article.zoom_image": "クリックして画像を拡大"
 }

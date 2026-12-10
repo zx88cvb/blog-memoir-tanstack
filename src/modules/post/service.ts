@@ -53,9 +53,14 @@ export function findPosts(search: Pick<BlogSearch, "q" | "category"> = {}) {
 	return filterPosts(getCollections().allPosts, search);
 }
 
-function summarize(
-	post: PostDetail & { published: boolean; plainText: string },
-): PostSummary {
+// 相关文章推荐的最大展示数量
+const MAX_RELATED_POSTS = 3;
+
+/**
+ * 将文章完整记录裁剪为前端列表/卡片所需的摘要对象，
+ * 避免将正文 HTML 或纯文本泄露到列表接口中。
+ */
+function summarize(post: PostSummary): PostSummary {
 	const {
 		slug,
 		title,
@@ -67,6 +72,8 @@ function summarize(
 		categories,
 		author,
 		image,
+		wordCount,
+		readingTimeMinutes,
 	} = post;
 	return {
 		slug,
@@ -79,12 +86,67 @@ function summarize(
 		categories,
 		author,
 		image,
+		wordCount,
+		readingTimeMinutes,
 	};
 }
 
+/**
+ * 基于已按发布时间倒序排列的文章列表，计算当前文章的相关推荐文章。
+ * - 共同标签权重为 2，共同分类权重为 1；
+ * - 过滤掉完全不相关（得分为 0）的文章与当前文章自身；
+ * - 按相关性得分降序排列，得分相同时按发布日期倒序排列，最多返回 limit 篇。
+ */
+export function getRelatedPosts<T extends PostSummary>(
+	sortedPosts: readonly T[],
+	slug: string,
+	limit = MAX_RELATED_POSTS,
+): PostSummary[] {
+	const currentPost = sortedPosts.find((entry) => entry.slug === slug);
+	if (!currentPost) return [];
+
+	// 将当前文章的标签和分类统一做归一化处理，便于大小写和空格无关的精准匹配
+	const currentTags = new Set(currentPost.tags.map(normalizeCategory));
+	const currentCategories = new Set(
+		currentPost.categories.map(normalizeCategory),
+	);
+
+	return sortedPosts
+		.filter((candidate) => candidate.slug !== slug)
+		.map((candidate) => {
+			// 计算标签重合数（权重 2）与分类重合数（权重 1）
+			const sharedTags = candidate.tags.filter((tag) =>
+				currentTags.has(normalizeCategory(tag)),
+			).length;
+			const sharedCategories = candidate.categories.filter((category) =>
+				currentCategories.has(normalizeCategory(category)),
+			).length;
+			return {
+				post: candidate,
+				score: sharedTags * 2 + sharedCategories,
+			};
+		})
+		.filter((item) => item.score > 0)
+		.sort((a, b) => {
+			// 优先按相关性得分降序；得分相同时按发布日期降序
+			if (b.score !== a.score) return b.score - a.score;
+			return b.post.date.localeCompare(a.post.date);
+		})
+		.slice(0, limit)
+		.map((item) => summarize(item.post));
+}
+
 export function getPostBySlug(slug: string): PostDetail | null {
-	const post = getAllPosts().find((entry) => entry.slug === slug);
-	return post ? { ...summarize(post), html: post.html, toc: post.toc } : null;
+	const posts = getAllPosts();
+	const post = posts.find((entry) => entry.slug === slug);
+	if (!post) return null;
+	const relatedPosts = getRelatedPosts(posts, slug);
+	return {
+		...summarize(post),
+		html: post.html,
+		toc: post.toc,
+		relatedPosts,
+	};
 }
 
 export function getPostList(search: BlogSearch): PostListData {

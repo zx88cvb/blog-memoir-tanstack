@@ -83,7 +83,7 @@ image: "https://r2.haydenbi.com/cover/post/ultra-mobile-paygo-top-up.png"
 
 最后一栏Zip Code为美国的邮政编码，这里我填写的是90016 位于Los Angeles, California
 
-Zip Code填写的不同最后充值金额的税也会有所不同。
+Zip Code 填写的不同，最终充值金额的税费也会有所不同。如果想尽量减少税费，可以选择填写美国免税州的邮编，可以通过 <a href="https://addressgen.net/us-tax-free-address-generator" target="_blank">美国免税州地址生成器</a> 快速生成免税州地址并获取对应的 Zip Code。
 
 ### 3.2 充值
 

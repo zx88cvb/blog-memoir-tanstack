@@ -1,14 +1,12 @@
-import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
+import { createServerOnlyFn } from "@tanstack/react-start";
 import { allCategories, allPosts } from "content-collections";
-import { z } from "zod";
-import {
-	type ArchiveData,
-	type ArchiveYearGroup,
-	type BlogSearch,
-	type PostDetail,
-	type PostListData,
-	type PostSummary,
-	parseBlogSearch,
+import type {
+	ArchiveData,
+	ArchiveYearGroup,
+	BlogSearch,
+	PostDetail,
+	PostListData,
+	PostSummary,
 } from "./types.ts";
 
 // Only this callback reads generated content; Start removes it and its imports from the browser.
@@ -201,16 +199,3 @@ export function getArchiveData(): ArchiveData {
 		totalPosts: posts.length,
 	};
 }
-
-export const loadPostList = createServerFn({ method: "GET" })
-	.validator((input: Record<string, unknown>) => parseBlogSearch(input))
-	.handler(({ data }) => getPostList(data));
-
-export const loadPost = createServerFn({ method: "GET" })
-	.validator(z.string())
-	.handler(({ data }) => getPostBySlug(data));
-
-/** 归档页服务端数据加载器 */
-export const loadArchives = createServerFn({ method: "GET" }).handler(() =>
-	getArchiveData(),
-);

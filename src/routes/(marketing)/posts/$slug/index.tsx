@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Article } from "@/components/blog/article";
 import { absoluteSiteUrl, pageHead } from "@/lib/seo";
-import { loadPost } from "@/modules/post/service";
+import { loadPost } from "@/modules/post/functions";
 import { m } from "@/paraglide/messages.js";
 
 export const Route = createFileRoute("/(marketing)/posts/$slug/")({

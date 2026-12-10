@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArchiveTimeline } from "@/components/blog/archive-timeline";
 import { absoluteSiteUrl, pageHead, shareImage } from "@/lib/seo";
-import { loadArchives } from "@/modules/post/service";
+import { loadArchives } from "@/modules/post/functions";
 import { m } from "@/paraglide/messages.js";
 
 /**

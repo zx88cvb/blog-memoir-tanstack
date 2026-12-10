@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/home/home-page";
 import { absoluteSiteUrl, pageHead, shareImage } from "@/lib/seo";
-import { loadPostList } from "@/modules/post/service";
+import { loadPostList } from "@/modules/post/functions";
 import { parseBlogSearch } from "@/modules/post/types";
 import { m } from "@/paraglide/messages.js";
 

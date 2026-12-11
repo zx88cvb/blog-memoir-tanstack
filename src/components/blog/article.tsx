@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, FileText, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { absoluteSiteUrl } from "@/lib/seo";
 import {
@@ -155,43 +155,24 @@ export function Article({ post }: { post: PostDetail }) {
 			{/* 固定在视口顶部的阅读进度条，随正文滚动实时推进 */}
 			<ReadingProgress targetRef={body} />
 			<div className="page-container py-10" data-post-page>
-				<div className="mb-10">
-					<div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+				<header className="mb-10">
+					{/* 顶部返回导航行：移动端右侧与返回按钮水平对齐展示分享菜单，桌面端保持单行清爽 */}
+					<div className="mb-6 flex items-center justify-between gap-4">
 						<Link
 							to="/"
-							className="inline-flex items-center gap-2 text-sm text-muted-foreground"
+							className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
 						>
 							<ArrowLeft className="size-4" />
 							{m["blog.article.back"]()}
 						</Link>
-						{/* 文章元信息分行排版：第一行为日期与作者，第二行为字数与预计阅读时间，若有更新日期则置于第三行 */}
-						<div className="space-y-1 text-right text-xs text-muted-foreground">
-							<p>
-								<time dateTime={post.date}>{formatDate(post.date)}</time> ·{" "}
-								{post.author}
-							</p>
-							<p>
-								{m["blog.article.word_count"]({
-									count: post.wordCount.toLocaleString(),
-								})}{" "}
-								·{" "}
-								{m["blog.article.reading_time"]({
-									minutes: post.readingTimeMinutes,
-								})}
-							</p>
-							{post.updated && (
-								<p>
-									{m["common.pages.last_updated"]()} ·{" "}
-									<time dateTime={post.updated}>
-										{formatDate(post.updated)}
-									</time>
-								</p>
-							)}
-						</div>
+						<ShareMenu
+							canonicalUrl={url}
+							shareText={post.title}
+							className="relative z-20 shrink-0 md:hidden"
+						/>
 					</div>
-					{/* Keep Share at the content edge, below the fixed theme control on desktop. */}
+					{/* 标签行：桌面端右侧保留分享菜单（自然位于固定主题拉绳下方） */}
 					<div className="mb-4 flex items-end justify-between gap-3 md:min-h-12">
-						{/* 可点击标签列表：点击后跳转到首页并按当前标签筛选文章 */}
 						<div className="flex min-w-0 flex-wrap items-center gap-2">
 							{post.tags.map((tag) => (
 								<Link
@@ -208,12 +189,47 @@ export function Article({ post }: { post: PostDetail }) {
 						<ShareMenu
 							canonicalUrl={url}
 							shareText={post.title}
-							className="relative ml-auto z-20 shrink-0"
+							className="relative ml-auto z-20 hidden shrink-0 md:block"
 						/>
 					</div>
-					<h1 className="mb-6 break-words font-serif text-4xl font-medium leading-tight tracking-tight text-primary sm:text-5xl">
+					<h1 className="mb-4 break-words font-serif text-4xl font-medium leading-tight tracking-tight text-primary sm:text-5xl">
 						{post.title}
 					</h1>
+					{/* 轻量图标左对齐元信息行：依次展示作者、发布日期、字数、预计阅读时长及可选更新日期 */}
+					<div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground tabular-nums sm:text-sm">
+						<span className="font-medium text-foreground">{post.author}</span>
+						<span className="inline-flex items-center gap-1.5">
+							<Calendar className="size-3.5 shrink-0" aria-hidden="true" />
+							<time dateTime={post.date}>{formatDate(post.date)}</time>
+						</span>
+						<span className="inline-flex items-center gap-1.5">
+							<FileText className="size-3.5 shrink-0" aria-hidden="true" />
+							<span>
+								{m["blog.article.word_count"]({
+									count: post.wordCount.toLocaleString(),
+								})}
+							</span>
+						</span>
+						<span className="inline-flex items-center gap-1.5">
+							<Clock className="size-3.5 shrink-0" aria-hidden="true" />
+							<span>
+								{m["blog.article.reading_time"]({
+									minutes: post.readingTimeMinutes,
+								})}
+							</span>
+						</span>
+						{post.updated && (
+							<span className="inline-flex items-center gap-1.5">
+								<RefreshCw className="size-3.5 shrink-0" aria-hidden="true" />
+								<span>
+									{m["common.pages.last_updated"]()}{" "}
+									<time dateTime={post.updated}>
+										{formatDate(post.updated)}
+									</time>
+								</span>
+							</span>
+						)}
+					</div>
 					{post.image && (
 						<img
 							src={post.image}
@@ -224,7 +240,7 @@ export function Article({ post }: { post: PostDetail }) {
 							className="aspect-video w-full rounded-2xl object-cover md:aspect-[21/9]"
 						/>
 					)}
-				</div>
+				</header>
 				{post.toc.length > 0 && (
 					<details className="mb-8 rounded-xl border border-border p-4 lg:hidden">
 						<summary className="cursor-pointer text-sm">
